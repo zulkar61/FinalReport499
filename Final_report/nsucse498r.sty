@@ -1,0 +1,149 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{nsucse498r}[2024/01/01 project/thesis package]
+
+\RequirePackage{microtype}
+\RequirePackage{booktabs}
+\RequirePackage{mathpazo}
+\RequirePackage{textcase}
+\RequirePackage{ifthen}
+\RequirePackage{amssymb}
+\RequirePackage{graphicx}
+\RequirePackage{titlesec}
+\RequirePackage{geometry}
+\RequirePackage{longtable}
+\RequirePackage{array}
+\RequirePackage[pages=some,placement=top]{background}
+\RequirePackage{multicol}
+\RequirePackage{xspace}
+\RequirePackage{xcolor}
+\RequirePackage{tcolorbox}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows}
+\usetikzlibrary{shapes.geometric}
+\RequirePackage{listings}
+\RequirePackage{newverbs}
+\RequirePackage{hyperref}
+%\RequirePackage{natbib}
+\usepackage[a4paper, margin=1in]{geometry} % Adjust margins if needed
+
+\def\squarebg{\backgroundsetup{scale=0.5,opacity=0.3,angle=0,hshift=10.0cm,vshift=-28.0cm,
+    contents={\includegraphics[height=\paperheight]{Images/border.png}}}
+    \BgThispage
+}
+
+\def\jamdanibg{\backgroundsetup{scale=1,opacity=0.3,angle=0,hshift=-10.5cm,
+    contents={\includegraphics[height=\paperheight]{Images/jamdani_pattern_bw.png}}}
+    \BgThispage
+}
+
+\definecolor{NSUBlue}{RGB}{0,27,84}   
+\definecolor{NSURed}{RGB}{186,0.23,49} 
+\definecolor{NSUGreen}{RGB}{53,104,89}
+\definecolor{NSUPurple}{RGB}{139, 0, 139}
+\definecolor{YellowOrange}{rgb}{1.0, 0.22, 0.0}
+
+\newverbcommand{\cverb}{\color{blue}}{}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=NSURed,
+    urlcolor=NSUBlue,
+    linktoc=all
+}
+
+\tcbset{colback=NSUBlue!10,colframe=black, boxrule=0pt}
+
+% set the default code style
+\lstdefinelanguage{latex} {
+    morekeywords={def,begin,centering,end,xspace,hline,caption,label,textit,@article,@misc,cite,ref,chapter,section,subsection,subsubsection,include,toprule,midrule,bottomrule},
+    morecomment=[l]{\%},
+}
+\lstset{
+    frame=single, % draw a frame at the top and bottom of the code block
+    backgroundcolor=\color{NSUBlue!10}, 
+    tabsize=4, % tab space width
+    showstringspaces=true, % don't mark spaces in strings
+    numbers=left, % display line numbers on the left
+    commentstyle=\color{NSURed},
+    stringstyle=\color{NSUGreen},
+    basicstyle=\small\ttfamily, % basic font setting
+    emph={tabular,table,equation,figure,includegraphics,width,textwidth,title,author,journal,volume,pages,year,editor,url,howpublished,publisher},
+    emphstyle={\color{YellowOrange}},
+    keywordstyle=\color{blue},
+}
+
+\setlength{\topmargin}{0.0in}
+\setlength{\oddsidemargin}{0.33in}
+\setlength{\evensidemargin}{-0.08in}
+\setlength{\textheight}{8.5in}
+\setlength{\textwidth}{6.0in}
+
+%-----------------------------------------------------------------
+\newcommand{\frontmatter}[1]{%
+  \ifcase #1
+    % Case 0: Do nothing
+    \or % Case 1
+      \include{./FrontMatter/titlePage}
+      \include{./FrontMatter/copyright}
+      \include{./FrontMatter/approval}
+      \include{./FrontMatter/declaration}
+      \include{./FrontMatter/acknowledgements}
+      \include{./abstract}
+    \or % Case 2
+      \include{./FrontMatter/titlePage2}
+      \include{./FrontMatter/copyright2}
+      \include{./FrontMatter/approval2}
+      \include{./FrontMatter/declaration2}
+      \include{./FrontMatter/acknowledgements2}
+      \include{./abstract}
+    \or % Case 3
+      \include{./FrontMatter/titlePage3}
+      \include{./FrontMatter/copyright3}
+      \include{./FrontMatter/approval3}
+      \include{./FrontMatter/declaration3}
+      \include{./FrontMatter/acknowledgements3}
+      \include{./abstract}
+    \or % Case 4
+      \include{./FrontMatter/titlePage4}
+      \include{./FrontMatter/copyright4}
+      \include{./FrontMatter/approval4}
+      \include{./FrontMatter/declaration4}
+      \include{./FrontMatter/acknowledgements4}
+      \include{./abstract}
+    \or % Case 5
+      \include{./FrontMatter/titlePage5}
+      \include{./FrontMatter/copyright5}
+      \include{./FrontMatter/approval5}
+      \include{./FrontMatter/declaration5}
+      \include{./FrontMatter/acknowledgements5}
+      \include{./abstract}
+    \else
+      % Default case if #1 is not 1-5
+      \typeout{Error: Invalid argument for \frontmatter.}
+  \fi
+}
+
+
+
+\newcommand{\coverpage}[1]{%
+  \ifthenelse{\equal{#1}{1}} {
+    \include{./CoverPage/cover}}
+    {\ifthenelse{\equal{#1}{2}} 
+      {\include{./CoverPage/cover2}}
+      {\include{./CoverPage/cover3}}
+    }
+  }
+
+\newcommand{\hsp}{\hspace{20pt}}
+
+\titleformat{\chapter}[hang]{\Huge\bfseries\color{NSUGreen}}{\thechapter.\hsp{\includegraphics[scale=0.2]{Images/jd.png}}\hsp}{0pt}{\Huge\bfseries\color{NSUGreen}}
+\titleformat*{\section}{\large\bfseries\color{NSUGreen}}
+\titleformat*{\subsection}{\large\bfseries\color{black!60}}
+\titleformat*{\subsubsection}{\bfseries\color{black!50}}
+
+\renewcommand\bibname{Reference}
+%-----------------------------------------------------------------
+\def\Department{Computer Science and Engineering\xspace}
+\def\University{North South University\xspace}
+\def\Degree{Bachelor of Science in Computer Science and Engineering\xspace}

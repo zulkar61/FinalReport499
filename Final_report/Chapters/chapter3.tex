@@ -1,0 +1,243 @@
+\chapter{Methodology}
+\section{System Design}
+The overall system architecture of the proposed blockchain-based NFT market place follows a modular, three-tier design, consisting of the user interface layer,
+blockchain interaction layer, and backend service layer.\\
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=1\textwidth]{Images/flowchart.png}
+\caption{Flowchart of the NFT Marketplace project}
+\label{fig:gantt}
+\end{figure}
+\\
+The flowchart represents the complete operational workflow of the NFT market￾place. The system begins when a user accesses the platform and connects their
+cryptocurrency wallet using MetaMask or WalletConnect. After authentication, the
+user can choose between core actions such as minting a new NFT or buying/selling
+an existing NFT.
+\\
+\\
+• Minting NFT:\\
+When the user selects the minting option, the system uploads metadata (images,
+descriptions) to IPFS. The frontend then calls the smart contract function mintNFT(),
+which creates the NFT on the Polygon blockchain. The blockchain confirms the
+transaction, and the backend indexes the event before updating the user interface.
+\\
+\\• Buying/Sekking NFT:\\
+If the user selects a marketplace action, the system retrieves listing details from
+the backend. Upon user confirmation, the appropriate smart contract function
+(buyItem(), listItem()) is executed. Once the blockchain validates the transaction,
+the backend updates listing statuses (e.g., listed, unlisted, sold), and the UI is refreshed accordingly.
+\\
+\\
+
+This flow ensures secure on-chain transactions, decentralized metadata storage, and
+synchronized UI updates.
+
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{Images/system arc ( block diagram).png}
+\caption{Block Diagram of the NFT Marketplace project}
+\label{fig:gantt}
+\end{figure}
+
+
+The system follows a modular block-structured architecture consisting of four main
+components:\\
+\\
+• User Interface Layer\\
+This layer provides all user interactions through a React.js web interface where
+users can mint NFTs, list them for sale, or purchase listed assets. It also handles
+wallet authentication using MetaMask or WalletConnect.
+\\
+• Blockchain Interaction Layer\\
+This layer contains all Solidity-based smart contracts deployed on the Polygon
+Mumbai Testnet. It manages NFT minting, ownership validation, transaction execution, and royalty distribution.
+\\
+• Backend Service Layer\\
+This layer acts as middleware using Node.js and Express.js. It processes UI requests,
+indexes blockchain events, manages user-related data, and retrieves marketplace
+information more efficiently using MongoDB.
+\\
+• IPFS Decentralized Storag\\
+NFT metadata, including images and descriptions, is stored on the InterPlanetary
+File System (IPFS) to ensure decentralization, immutability, and censorship resistance.
+
+\\
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{Images/uml case diagram.png}
+\caption{UML Use Case Diagram of the NFT Marketplace project}
+\label{fig:gantt}
+\end{figure}
+
+• actor
+– User (creator, buyer, seller)
+– Blockchain (Polygon network)
+– Backend Server
+• Use Cases:
+– Mint NFT: User uploads assets to IPFS and calls the minting contract.
+
+– List NFT: User sets price and lists an NFT on the marketplace.
+– Buy NFT: User views available NFTs and initiates purchase.
+– View Marketplace: Browse NFTs indexed by backend.
+– Wallet Authentication: User connects via MetaMask/WalletConnect.
+
+\section{Hardware and/or Software Components}
+The following tools and technologies will be used in the project: 
+\begin{itemize}
+    \item \textbf{Blockchain Layer (Persistence and Logic):}
+    \begin{itemize}
+    \item \textbf{PLATFORM:}
+        \begin{itemize}
+       
+            \begin{quote}
+           POLYGON(PoS):\\
+Polygon Proof-of-Stake (PoS) is a scalable Layer-2 blockchain
+network that extends Ethereum functionality while offering significantly lower transaction fees and faster confirmation times. Its compatibility with the Ethereum Virtual Machine (EVM) allows developers to deploy and interact with smart contracts using the same tools and languages used on Ethereum. In this system, Polygon is selected as the primary blockchain layer for deploying the NFT smart contracts, ensuring reliable performance, reduced operational cost, and improved user experience during NFT minting and trading
+            \end{quote}
+        \end{itemize}
+\end{itemize}
+\begin{itemize}
+    \item \textbf{SMART CONTACT:}
+        \begin{itemize}
+       
+            \begin{quote}
+            OPENZEPELLIN\\
+OpenZeppelin provides a suite of audited, industry-standard
+smart contract templates for building secure blockchain appli￾cations. These libraries include reusable implementations of key standards such as ERC-721 (NFTs) and ERC-1155 (multi￾token assets). By utilizing OpenZeppelin, the system benefits from battle-tested contract logic, reducing the chances of vulnerabilities or exploits. This significantly speeds up development time while ensuring that the marketplace’s smart contracts follow widely recognized best practices and security guidelines.
+            \end{quote}
+        \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{STORAGE:}
+        \begin{itemize}
+       
+            \begin{quote}
+           IPFS (InterPlanetary File System)
+IPFS is a decentralized, peer-to-peer file storage protocol
+used for storing NFT assets such as images, metadata, and
+other digital files. Instead of saving these files directly on the
+blockchain—which is costly and inefficient—the NFT data is
+uploaded to IPFS. The blockchain then stores only the file’s
+unique content hash (CID). This ensures the stored assets
+are immutable, tamper-resistant, and permanently accessible,
+even if a central server fails. IPFS enhances the reliability and
+decentralization of NFT metadata management.
+            \end{quote}
+        \end{itemize}
+\end{itemize}
+
+\end{itemize}\\ \\
+
+\begin{itemize}
+    \item \textbf{Backend Layer (API and Data)}
+    \begin{itemize}
+    \item \textbf{TECHNOLOGY}
+        \begin{itemize}
+        \item \textbf{NODE JS}
+            \begin{quote}
+            Node js is a server-side JavaScript runtime environment built on Google’s V8 engine. It allows developers to run JavaScript outside the browser, enabling full-stack development using a single programming language. Node.js uses an event-driven, non-blocking I/O model, which makes it highly efficient and capable of handling a large number of simultaneous requests.In the proposed system, Node.js serves as the backend execution environment for processing incoming API requests,interacting with blockchain networks, retrieving NFT data, and managing real-time operations. Its lightweight and scalable design makes it ideal for building fast, high-performance applications such as NFT marketplaces.
+            \end{quote}
+        \end{itemize} \\
+
+
+        \begin{itemize}
+        \item \textbf{EXPRESS JS}
+            \begin{quote}
+            Express is a minimal and flexible web application framework for Node.js that simplifies the process of building server-side applications and RESTful APIs. It provides essential features such as routing, middleware support, request handling, and error management, allowing developers to structure backend logic in a clean and organized manner. In this system, Express is used to define API endpoints that communicate with the frontend, manage user requests, process blockchain queries, and deliver marketplace data efficiently. Its simplicity and extensibility make Express a widely used framework for developing robust and maintainable backend services.
+            \end{quote}
+        \end{itemize} \\
+
+
+        \begin{itemize}
+        \item \textbf{PYTHON}
+            \begin{quote}
+            Python is a high-level programming language widely recognized for its readability, extensive libraries, and rapid development capabilities. In the proposed system, Python provides a flexible and reliable foundation for backend development. Its clear syntax and strong community support make it ideal for building scalable server-side logic, handling data processing tasks, and integrating with various APIs. Python’s versatility allows smooth communication with blockchain services, databases, and external modules, ensuring that the system’s backend remains robust, secure, and easy to maintain
+            \end{quote}
+        \end{itemize} \\
+
+
+        \begin{itemize}
+        \item \textbf{DJANGO}
+            \begin{quote}
+            Django is a powerful, full-featured web framework built on Python, designed to support the development of secure and maintainable backend applications. It includes built-in mod￾ules for authentication, session management, URL routing, ORM-based database interaction, and REST API develop￾ment. In this architecture, Django simplifies the creation of backend services such as user account systems, transaction logs, administrative panels, and API endpoints. With its emphasis on security, scalability, and clean project structure,Django ensures that the system’s backend remains efficient, consistent, and protected against common web vulnerabilities.
+            \end{quote}
+        \end{itemize} \\
+  
+    \item \textbf{DATABASE}
+        \begin{itemize}
+        \item \textbf{MongoDB)}
+            \begin{quote}
+MongoDB is a NoSQL document-oriented database that stores data as flexible JSON-like documents. This makes it well suited for handling the dynamic and often irregular structure of NFT metadata and marketplace activity logs. MongoDB supports fast data retrieval, easy scalability, and efficient storage for large datasets. In the proposed system, MongoDB is used to index blockchain events, maintain real-time marketplace data, and store user-related information that enhances NFT search and discovery            \end{quote}
+        \end{itemize} \\
+        \begin{itemize}
+        \item \textbf{PostgreSQL)}
+            \begin{quote}
+PostgreSQL is an advanced relational database management system known for its reliability, data integrity, and support for complex queries. It is ideal for structured data such as user profiles, transaction history, and system analytics. PostgreSQL ensures consistency and accuracy when dealing with critical system records, providing strong ACID (Atomicity, Consistency, Isolation, Durability) compliance and advanced indexing capabilities. \end{quote}
+        \end{itemize} \\
+    \end{itemize}
+\end{itemize}\\ 
+
+
+\newpage
+\begin{itemize}
+    \item \textbf{Frontend Layer (User Interaction)}
+    \begin{itemize}
+    \item \textbf{FRAMEWORK}
+        \begin{itemize}
+        \item \textbf{React}
+            \begin{quote}
+React is a JavaScript-based frontend library used for building dynamic and interactive user interfaces. It enables developers to design reusable UI components and efficiently update the web interface based on changes in application state. In this system, React powers the user-facing part of the NFT marketplace—such as item listings, minting pages, and wallet dashboards—resulting in a smooth and intuitive user experience. Its virtual DOM mechanism improves rendering performance and responsiveness.           \end{quote}
+        \end{itemize} \\
+        \begin{itemize}
+        \item \textbf{Angular}
+            \begin{quote}
+               Angular is a TypeScript-based frontend framework used for developing large-scale, feature-rich web applications. It offers built-in tools for form handling, routing, dependency injection, and state management. In this architecture, Angular provides a structured and maintainable approach to building the marketplace’s frontend, ensuring consistency and scalability as the system grows.
+            \end{quote}
+        \end{itemize} \\
+    \end{itemize}\\
+    \begin{itemize}
+    \item \textbf{TOOLS}
+        \begin{itemize}
+        \item \textbf{Web3 JS}
+            \begin{quote}
+               Web3.js is a JavaScript library that enables web applications to interact with Ethereum-compatible blockchains directly from the browser. It allows the frontend to connect to blockchain nodes, read data from smart contracts, send transactions, and communicate with user wallets such as MetaMask. In the context of the NFT marketplace, Web3.js facilitates essen￾tial features such as minting NFTs, transferring ownership, retrieving token metadata, and displaying blockchain information on the user interface. This library acts as a bridge between the decentralized blockchain network and the frontend application.
+            \end{quote}
+        \end{itemize} \\
+
+
+        \begin{itemize}
+        \item \textbf{Eithers JS}
+            \begin{quote}
+               Ethers.js is a modern, lightweight JavaScript library designed for interacting with Ethereum and EVM-compatible networks. It provides a clean and more modular API compared to Web3.js, making it easier to integrate smart contract interactions into frontend applications. Ethers.js supports wallet connections, contract deployment, event listening, and cryptographic operations directly in the browser. In this system, Ethers.js is used to securely handle user transactions,load contract data, and provide real-time updates from the blockchain. Its simplicity, improved security, and better developer experience make it a preferred choice for building decentralized applications.
+            \end{quote}
+        \end{itemize} \\
+
+        
+        \begin{itemize}
+        \item \textbf{Web3 JS}
+            \begin{quote}
+               Web3.js is a JavaScript library that enables web applications to interact with Ethereum-compatible blockchains directly from the browser. It allows the frontend to connect to blockchain nodes, read data from smart contracts, send transactions, and communicate with user wallets such as MetaMask. In the context of the NFT marketplace, Web3.js facilitates essen￾tial features such as minting NFTs, transferring ownership, retrieving token metadata, and displaying blockchain information on the user interface. This library acts as a bridge between the decentralized blockchain network and the frontend application.
+            \end{quote}
+        \end{itemize} \\
+    \end{itemize}\\
+
+
+    \begin{itemize}
+    \item \textbf{DESIGN}
+        \begin{itemize}
+        \item \textbf{Tailwind CSS}
+            \begin{quote}
+               Tailwind CSS is a utility-first CSS framework used to design modern, responsive web interfaces. Instead of writing custom CSS from scratch, developers use Tailwind’s predefined utility classes to rapidly style components with precision and consistency. In this system, Tailwind ensures that the frontend remains visually appealing, mobile-friendly, and easy to maintain. It promotes design flexibility while significantly reducing development time.
+            \end{quote}
+        \end{itemize} \\
+    \end{itemize}\\
+
+    
+ \section{Hardware and/or Software Implementation}
+The implementation process will begin with designing and developing smart con￾tracts that define the structure of the NFTs and their associated marketplace func￾tionalities such as minting, listing, and transferring ownership. Once the smart contracts are written in Solidity, they will undergo rigorous testing within the Remix IDE environment to verify logic correctness and detect potential vulnerabilities.
+
+Upon successful validation, the contracts will be compiled using Hardhat and
+deployed to the Polygon Mumbai Testnet. The web-based front-end will then be developed using React.js, where users can connect their MetaMask wallet, mint new NFTs, view their collections, and list items for sale. The connection between the front-end and blockchain will be established through Web3.js or Ethers.js, enabling direct interaction with deployed contracts. The backend, managed by Node.js, will handle API calls, while IPFS will be integrated to store NFT images and metadata securely. During integration, multiple test transactions will be executed to ensure synchronization between the blockchain, user interface, and decentralized storage. After successful local and testnet implementation, the system will be prepared for real deployment on the Polygon Mainnet. The final version will feature a basic user registration module, NFT minting form, marketplace listing section, and wallet-based authentication. Although the project is currently in its planning phase, this structured implementation approach ensures smooth progression from design to deployment while maintaining scalability for future feature expansion such as royalties, auctions, and analytics dashboards.

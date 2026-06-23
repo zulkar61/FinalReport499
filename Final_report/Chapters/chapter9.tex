@@ -1,0 +1,130 @@
+\chapter{Background}
+
+
+\section{Foundation}
+Blockchain\\
+Blockchain is a distributed digital ledger system where data is stored across
+many nodes instead of a single central server. It ensures decentralization, meaning
+no single authority controls the network, and immutability, meaning once informa￾tion is recorded, it cannot be altered. Transactions are transparent and verifiable by
+anyone, and cryptographic techniques secure all operations. This makes blockchain
+ideal for applications where trust, transparency, and tamper-proof records are
+essential.
+\\
+NFT (Non-Fungible Token)\\
+NFTs are unique digital tokens stored on a blockchain that represent ownership
+of a one-of-a-kind asset. Unlike cryptocurrencies such as Bitcoin or Ethereum,
+NFTs cannot be exchanged on a one-to-one basis because each token holds different
+value and metadata. They typically follow standards like ERC-721 or ERC-1155
+and can link to digital art, music, collectibles, game assets, or any digital item.
+NFT metadata, such as the image or description, may be stored on-chain or using
+decentralized storage solutions like IPFS.\\
+Smart Contracts\\
+Smart contracts are self-executing programs deployed on the blockchain that
+run automatically when predetermined conditions are met. In an NFT marketplace,
+smart contracts handle minting new NFTs, verifying ownership, processing pay￾ments, transferring tokens, managing listings, and controlling marketplace rules.
+Since they are stored on the blockchain, smart contracts are transparent, secure, and
+tamper-proof, making them reliable for decentralized marketplace operations.\\
+Cryptocurrency / Native Token\\
+A cryptocurrency such as ETH, MATIC, or BNB is used as the medium of
+exchange on blockchain networks. Users need cryptocurrency to purchase NFTs
+and to pay gas fees required to execute smart contract transactions. These tokens
+power the ecosystem by rewarding miners or validators and enabling secure peer￾to-peer interactions without depending on banks or intermediaries.
+Wallets
+Crypto wallets like MetaMask act as the user’s identity and access point to the
+blockchain. A wallet stores the user’s private keys, enables them to sign transactions,
+and allows them to connect to decentralized applications (dApps). When a user
+interacts with the NFT marketplace—minting, buying, listing, or selling—the wallet
+authorizes the actions securely.\\
+NFT Marketplace Architecture Model\\
+The architecture of an NFT marketplace consists of several interconnected layers.
+The front-end provides a user interface built with technologies such as React.js,
+allowing users to browse, mint, buy, and sell NFTs. The smart contract layer sits
+on the blockchain and handles the core logic of the platform. A node provider
+such as Alchemy or Infura connects the platform to the blockchain. Metadata and
+files linked to NFTs are stored using decentralized storage systems like IPFS or
+Pinata. Some marketplaces optionally use an off-chain database to speed up display
+features without altering blockchain data.\\
+Transaction Flow Model\\
+The transaction process begins when a user connects their crypto wallet to the
+marketplace. After selecting an NFT to purchase or deciding to mint one, the user
+signs a transaction using their wallet. This signed transaction triggers a smart
+contract function, and once executed, the change is recorded permanently on the
+blockchain. The updated ownership or listing information is then reflected on the
+user interface after the transaction is confirmed.\\
+Token Standards (ERC-721 ERC-1155)\\
+ERC-721 defines a standard for creating truly unique NFTs where each token
+has its own ID. ERC-1155 is a hybrid standard that allows both unique and semi￾fungible tokens and enables batch minting, making it more efficient for projects
+with multiple similar items. Understanding these standards is essential because
+they ensure compatibility between wallets, marketplaces, and blockchain tools.\\
+Decentralized Storage Model\\
+NFT metadata and files are often stored using decentralized systems such as
+IPFS. Instead of pointing to a traditional centralized server, IPFS uses content￾addressing, meaning the file’s hash determines its location. This makes metadata
+resistant to tampering and ensures that even if one server goes down, the file
+remains accessible through the distributed network. For creators and collectors,
+decentralized storage ensures long-term availability and integrity of NFT assets.\\
+Blockchain Networks (Ethereum Polygon)\\
+Ethereum is the most widely used blockchain for NFTs due to its mature ecosystem, high security, and strong developer support. However, it suffers from high
+gas fees and slower transaction speeds. Polygon, a Layer-2 scaling solution for
+Ethereum, offers low fees and fast transactions while still being EVM-compatible,
+making it an ideal choice for cost-effective NFT marketplaces. The trade-off is that
+Polygon is slightly less decentralized.\\
+Smart Contract Development Frameworks (Hardhat / Truffle)\\
+Frameworks such as Hardhat and Truffle simplify the development, testing, and
+deployment of smart contracts. Hardhat is more modern and developer-friendly,
+offering faster compilation, flexible plugins, and integrated testing tools. Truffle
+is older but stable and widely documented. Both frameworks help developers
+automate deployment pipelines and simulate blockchain environments for testing.\\
+Web3 Integration Libraries (Web3.js / Ethers.js)\\
+Libraries like Web3.js and Ethers.js allow developers to interact with blockchain
+networks from the front-end. Web3.js is widely known and feature-rich but slightly
+heavier. Ethers.js is more lightweight, secure, and easy to use, offering clear syntax
+for contract calls, wallet interactions, and blockchain queries. These libraries power
+the connection between the UI and smart contracts.\\
+NFT Storage Technologies (IPFS / Pinata)\\
+IPFS (InterPlanetary File System) is a decentralized storage protocol used to
+store NFT images and metadata. It ensures content remains accessible and verifiable
+through cryptographic hashing. Pinata provides a user-friendly service built on
+IPFS, offering easier file uploading, pinning, and management. These storage
+solutions ensure NFT assets remain persistent and decentralized.\\
+Front-End Framework (React.js)\\
+React.js is widely used to build modern, responsive, and interactive web inter￾faces. It allows developers to efficiently update UI components, handle blockchain
+events in real time, and integrate wallet connectors. Due to its performance and
+modular structure, React is the preferred choice for most Web3 applications.\\
+Existing Marketplace Models (OpenSea, Rarible, Magic Eden)\\
+Platforms like OpenSea and Rarible serve as reference models for NFT marketplaces. They offer minting, buying, selling, bidding, creator royalties, and on-chain
+verification of ownership. These platforms set the design and user experience standards for new marketplaces, providing inspiration for UI/UX flow, smart contract
+features, and marketplace logic.\\
+
+\section{Context and Scope}
+Blockchain technology has emerged as one of the most influential innovations of
+the past decade, reshaping how digital systems handle trust, security, and owner￾ship. Initially designed to support cryptocurrencies, blockchain has evolved into a
+broader ecosystem that supports decentralized applications, smart contracts, and
+tokenized digital assets. One of the most transformative developments within
+this ecosystem is the rise of Non-Fungible Tokens (NFTs), which represent unique,
+verifiable digital items on a blockchain. The rapid growth of NFTs has created
+new markets for digital art, gaming assets, collectibles, and intellectual property,
+making blockchain-based asset exchange a significant area of modern technological
+research. Within this broad field, the development of user-friendly, secure, and
+efficient NFT marketplaces sits at the intersection of blockchain engineering, web
+development, and digital economics.\\
+Recent trends show a strong shift toward decentralized platforms where users
+maintain direct control over their assets without intermediaries. State-of-the-art
+technologies such as Ethereum, Polygon, IPFS, Ethers.js, and smart contract frame￾works like Hardhat have empowered developers to create reliable and scalable
+Web3 applications. Marketplace models such as OpenSea, Rarible, and Magic Eden
+demonstrate the maturity of this ecosystem, offering advanced features like on chain verification, creator royalties, and automated trading mechanisms. These
+platforms highlight how decentralized finance (DeFi), digital ownership, and tokenization are becoming integrated into mainstream technological innovation. At
+the same time, the Web3 movement emphasizes transparency, immutability, and
+user sovereignty, which makes NFT marketplaces an important domain for both
+academic and practical exploration.\\
+The motivation behind building an NFT marketplace stems from several realworld and scientific drivers. Digitization across industries has increased the need for
+verifiable ownership and protection of intellectual property, particularly for digital
+artists and creators who lack traditional copyright mechanisms. Blockchain’s immutability and transparency provide a technological solution to these long-standing
+challenges. Additionally, global adoption of cryptocurrencies and decentralized
+finance has accelerated demand for platforms that support secure asset exchange.
+From an engineering perspective, NFT marketplaces offer valuable research opportunities in smart contract design, decentralized storage models, user experience in
+Web3 interfaces, and scalable blockchain architecture. These drivers collectively
+make NFT marketplace development not only a practical application of blockchain
+technology but also a meaningful contribution to the evolving landscape of decentralized digital systems.
+
+
+

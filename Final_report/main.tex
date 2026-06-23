@@ -1,0 +1,90 @@
+\documentclass[12pt,a4paper,openright]{report} %twoside
+%-----------------------------------------------------------------
+% LaTeX template for a Bachelor Project Report/Thesis (CSE 498R) 
+% of the Department of Computer Science and Engineering  at the 
+% North South University (NSU)
+
+% Written By: JahiruL Islam 2021948642
+% Date Updated: July 30, 2024 (v1.0)
+% For any comments or suggestions: jahirul.islam04@northsouth.edu
+%-----------------------------------------------------------
+\usepackage{nsucse498r}
+\usepackage{pgfgantt}
+\usepackage{float}
+\usepackage{graphicx}
+% Change the name and designation of Chairperson of dept. as required
+\def\HodName{Dr. Mohammad Abdul Matin\xspace}
+\def\HodPosition{Professor\xspace}
+%
+%-----------------------------------------------------------
+% Set your report/thesis particulars 
+%-----------------------------------------------------------
+%
+% Use one: Thesis/Project report
+\def\RoportType{project\xspace} 
+%\def\RoportType{Project report\xspace}
+%
+%
+\def\ReportTitle{\textbf{NFT Marketplace powered by BlockChain}\xspace}
+\def\Supervisor{Mohammad Abdul Qayum\xspace} 
+\def\SupervisorPosition{Assistant Professor\\  Department of Computer Science and Engineering\xspace}
+%
+%
+%\def\reportSubmissionDate{\today}
+\def\reportSubmissionDate{May 14, 2026}
+\def\reportSubmissionTerm{May 14, 2026}
+
+
+%-----------------------------------------------------------
+% Set your group members' particulars 
+%-----------------------------------------------------------
+%
+\def\numberOfAuthors{4} % write 1, 2, 3,4 OR 5 (depends on group)
+
+%
+\def\thirdAuthor{Zulkar Nain\xspace} 
+\def\thirdAuthorID{2111 597 642 \xspace} 
+\def\thirdAuthorDedication{Dedicated to\\ \textit{Myself}}
+
+% 
+\def\secondAuthor{Sanzidil Mohsina \xspace} 
+\def\secondAuthorID{2111916642 \xspace} 
+\def\secondAuthorDedication{Dedicated to \\ \textit{Myself} \\}
+%
+
+\def\firstAuthor{Safayet Hossain Pashaxspace} 
+\def\firstAuthorID{1712083042\xspace}
+\def\firstAuthorDedication{Dedicated to \\ \textit{Myself}}
+% 
+%\def\fourthAuthor{Sanzidil Mohsina,Tofael Ahamed \xspace} 
+%\def\fourthAuthorID{2111658642 \xspace} 
+%\def\fourthAuthorDedication{Dedicated to\\ \textit{Myself}}
+%---
+%\def\fifthAuthor{STUDENT NAME5\xspace} 
+%\def\fifthAuthorID{ID \xspace} 
+%\def\fifthAuthorDedication{Dedicated to\\ \textit{Myself}}
+
+
+
+
+
+\begin{document}
+\input{./Setup/front}
+%-----------------------------------------------------------
+% Include Chapters 
+%-----------------------------------------------------------
+ \include{./Chapters/chapter1}
+ \include{./Chapters/chapter9}
+ \include{./Chapters/chapter2}
+ \include{./Chapters/chapter3}
+ \include{./Chapters/chapter4}
+ \include{./Chapters/chapter5}
+ \include{./Chapters/chapter6}
+ \include{./Chapters/chapter7}
+ \include{./Chapters/chapter8}
+
+ \input{./Setup/rear}  %include Reference Section
+%-----------------------------------------------------------
+\bibliographystyle{ieeetr}
+
+\end{document}
